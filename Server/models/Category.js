@@ -1,15 +1,15 @@
 import mongoose from "mongoose";
 
-const catagorySchema = new mongoose.Schema({
+const categorySchema = new mongoose.Schema(
+  {
     name: {
-        type :String,
-        required: true,
-        unique: true,
-
+      type: String,
+      required: true,
+      unique: true,
     },
-},
-    {timestamps: true}
+  },
+  { timestamps: true }
 );
- 
-const Category = mongoose.model("Category", catagorySchema);
+
+const Category = mongoose.model("Category", categorySchema);
 export default Category;

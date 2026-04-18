@@ -1,0 +1,598 @@
+/* ── Variables ── */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 8px 32px rgba(99, 120, 180, 0.10);
+  --blur: blur(14px);
+
+  --bg-page: linear-gradient(135deg, #e8edf8 0%, #f0eef8 50%, #e4edf5 100%);
+  --bg-row-alt: rgba(245, 247, 255, 0.45);
+  --bg-row-hover: rgba(230, 236, 255, 0.60);
+
+  --color-text-primary: #1a1f36;
+  --color-text-secondary: #5c6484;
+  --color-text-muted: #8f97b2;
+
+  --color-admin-from: #6c63ff;
+  --color-admin-to: #3b82f6;
+  --color-user-bg: rgba(100, 116, 160, 0.10);
+  --color-user-text: #5c6484;
+
+  --color-active-bg: rgba(34, 197, 94, 0.12);
+  --color-active-text: #16a34a;
+  --color-active-dot: #22c55e;
+
+  --color-delete-bg: rgba(239, 68, 68, 0.08);
+  --color-delete-text: #dc2626;
+  --color-delete-border: rgba(239, 68, 68, 0.20);
+  --color-delete-hover-bg: rgba(239, 68, 68, 0.15);
+  --color-delete-glow: rgba(239, 68, 68, 0.25);
+
+  --color-total-bg: rgba(108, 99, 255, 0.10);
+  --color-total-text: #6c63ff;
+  --color-total-dot: #6c63ff;
+
+  --radius-card: 20px;
+  --radius-badge: 999px;
+  --radius-btn: 10px;
+
+  --font-main: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+/* ── Page ── */
+.mu-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  padding: 40px 32px;
+  font-family: var(--font-main);
+  box-sizing: border-box;
+}
+
+/* ── Header ── */
+.mu-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.mu-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.mu-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.mu-total-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-total-bg);
+  border: 1px solid rgba(108, 99, 255, 0.18);
+  border-radius: var(--radius-badge);
+  padding: 8px 18px;
+  backdrop-filter: var(--blur);
+}
+
+.mu-total-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-total-dot);
+  animation: pulse 2s infinite;
+}
+
+.mu-total-count {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-total-text);
+}
+
+.mu-total-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+/* ── Glass Card ── */
+.mu-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  overflow: hidden;
+}
+
+/* ── Table Wrapper ── */
+.mu-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Table ── */
+.mu-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+/* ── Table Head ── */
+.mu-thead tr {
+  background: rgba(230, 234, 255, 0.50);
+  border-bottom: 1px solid rgba(200, 210, 240, 0.50);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  backdrop-filter: var(--blur);
+}
+
+.mu-thead th {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* ── Table Row ── */
+.mu-row {
+  border-bottom: 1px solid rgba(210, 218, 240, 0.35);
+  transition: background 0.2s ease, transform 0.15s ease;
+  animation: rowFadeIn 0.35s ease both;
+}
+
+.mu-row:nth-child(even) {
+  background: var(--bg-row-alt);
+}
+
+.mu-row:hover {
+  background: var(--bg-row-hover);
+}
+
+.mu-row:last-child {
+  border-bottom: none;
+}
+
+.mu-row td {
+  padding: 14px 20px;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+  vertical-align: middle;
+}
+
+/* ── User Cell ── */
+.mu-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mu-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-admin-from), var(--color-admin-to));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.25);
+}
+
+.mu-name {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.mu-email {
+  color: var(--color-text-secondary) !important;
+  font-size: 0.85rem !important;
+}
+
+/* ── Role Badge ── */
+.mu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-badge);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.mu-admin {
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.15), rgba(59, 130, 246, 0.15));
+  color: var(--color-admin-from);
+  border: 1px solid rgba(108, 99, 255, 0.22);
+}
+
+.mu-user-role {
+  background: var(--color-user-bg);
+  color: var(--color-user-text);
+  border: 1px solid rgba(100, 116, 160, 0.15);
+}
+
+/* ── Status Badge ── */
+.mu-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-active-bg);
+  color: var(--color-active-text);
+  border: 1px solid rgba(34, 197, 94, 0.20);
+  padding: 4px 12px;
+  border-radius: var(--radius-badge);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.mu-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-active-dot);
+  animation: pulse 2s infinite;
+}
+
+/* ── Delete Button ── */
+.mu-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-delete-bg);
+  color: var(--color-delete-text);
+  border: 1px solid var(--color-delete-border);
+  padding: 7px 14px;
+  border-radius: var(--radius-btn);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  font-family: var(--font-main);
+  white-space: nowrap;
+}
+
+.mu-delete-btn:hover {
+  background: var(--color-delete-hover-bg);
+  box-shadow: 0 0 14px var(--color-delete-glow);
+  transform: scale(1.04);
+}
+
+.mu-delete-btn:active {
+  transform: scale(0.97);
+}
+
+/* ── Empty State ── */
+.mu-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--glass-shadow);
+  text-align: center;
+  animation: fadeInUp 0.4s ease;
+}
+
+.mu-empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(108, 99, 255, 0.08);
+  border: 1px solid rgba(108, 99, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--color-admin-from);
+}
+
+.mu-empty-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 8px 0;
+}
+
+.mu-empty-sub {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ── Skeleton ── */
+.mu-skeleton-row td {
+  padding: 14px 20px;
+  vertical-align: middle;
+}
+
+.mu-skeleton-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.mu-skeleton-text {
+  height: 14px;
+  border-radius: 6px;
+  background: #e2e8f0;
+}
+
+.mu-skeleton-badge {
+  width: 64px;
+  height: 24px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.mu-skeleton-btn {
+  width: 72px;
+  height: 32px;
+  border-radius: 10px;
+  background: #e2e8f0;
+}
+
+/* ── Shimmer Animation ── */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.60) 50%,
+    transparent 100%
+  );
+  animation: shimmerMove 1.4s infinite;
+}
+
+/* ── Animations ── */
+@keyframes shimmerMove {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rowFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mu-fade-in {
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* ── Responsive: Mobile Card Layout ── */
+@media (max-width: 640px) {
+  .mu-page {
+    padding: 24px 16px;
+  }
+
+  .mu-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mu-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .mu-table {
+    min-width: 520px;
+  }
+
+  .mu-thead th,
+  .mu-row td {
+    padding: 12px 14px;
+  }
+
+  .mu-title {
+    font-size: 1.4rem;
+  }
+}
+/* ── Toast Container ── */
+.mu-toast-container {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.mu-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: var(--font-main);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+  animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  min-width: 260px;
+  max-width: 360px;
+}
+
+.mu-toast-success {
+  background: rgba(240, 253, 244, 0.92);
+  border: 1px solid rgba(34, 197, 94, 0.30);
+  color: #15803d;
+}
+
+.mu-toast-error {
+  background: rgba(255, 241, 241, 0.92);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  color: #b91c1c;
+}
+
+.mu-toast-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mu-toast-msg {
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* ── Confirm Dialog Overlay ── */
+.mu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 50, 0.30);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOverlay 0.2s ease;
+}
+
+.mu-confirm-dialog {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 22px;
+  padding: 36px 32px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(99, 120, 200, 0.18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: dialogIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.mu-confirm-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.10);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  color: #dc2626;
+}
+
+.mu-confirm-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 8px 0;
+}
+
+.mu-confirm-sub {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin: 0 0 28px 0;
+  line-height: 1.55;
+}
+
+.mu-confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.mu-confirm-cancel {
+  flex: 1;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(100, 116, 160, 0.22);
+  background: rgba(100, 116, 160, 0.08);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.mu-confirm-cancel:hover {
+  background: rgba(100, 116, 160, 0.15);
+  transform: scale(1.02);
+}
+
+.mu-confirm-delete {
+  flex: 1;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.10);
+  color: #dc2626;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.mu-confirm-delete:hover {
+  background: rgba(239, 68, 68, 0.18);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.22);
+  transform: scale(1.02);
+}
+
+/* ── New Keyframes ── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dialogIn {
+  from { opacity: 0; transform: scale(0.88) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}

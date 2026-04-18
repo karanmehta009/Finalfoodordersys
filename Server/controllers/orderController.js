@@ -1,19 +1,20 @@
 import Cart from "../models/cart.js";
 import Order from "../models/Order.js";
 
-//Create Order
 
+// ✅ Create Order (manual)
 export const createOrder = async (req, res) => {
   try {
     const { foods, totalPrice } = req.body;
 
     const order = await Order.create({
-      user: req.user._id, //from auth middleware
+      user: req.user._id,
       foods,
       totalPrice,
     });
+
     res.status(201).json({
-      message: "order placed Suceesfully",
+      message: "Order placed successfully",
       order,
     });
   } catch (error) {
@@ -24,47 +25,43 @@ export const createOrder = async (req, res) => {
   }
 };
 
-//get user orders
+
+// ✅ Get User Orders
 export const getUserOrders = async (req, res) => {
   try {
     const orders = await Order.find({ user: req.user._id })
-      .populate({
-        path: "foods.food",
-        model: "Food",
-      })
+      .populate("foods.food")
       .sort({ createdAt: -1 });
 
     res.json({ orders });
   } catch (error) {
     res.status(500).json({
-      message: "error fetching user orders",
+      message: "Error fetching user orders",
       error: error.message,
     });
   }
 };
-// Get all user order for (admin)
 
+
+// ✅ Get All Orders (Admin)
 export const getAllOrders = async (req, res) => {
   try {
     const orders = await Order.find()
-      .populate({
-        path: "foods.food",
-        model: "Food",
-      })
+      .populate("foods.food")
       .populate("user", "name email")
       .sort({ createdAt: -1 });
 
     res.json({ orders });
   } catch (error) {
     res.status(500).json({
-      message: "Error fetching all Orders",
+      message: "Error fetching all orders",
       error: error.message,
     });
   }
 };
 
-// Update Order Status
 
+// ✅ Update Order Status
 export const updateOrderStatus = async (req, res) => {
   try {
     const { status } = req.body;
@@ -72,58 +69,77 @@ export const updateOrderStatus = async (req, res) => {
     const order = await Order.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true },
+      { new: true }
     );
+
     res.json({
-      message: "order status updated",
+      message: "Order status updated",
       order,
     });
   } catch (error) {
     res.status(500).json({
-      message: "Error Updating order",
+      message: "Error updating order",
       error: error.message,
     });
   }
 };
 
-// Create Order from Cart
 
+// 🔥✅ FIXED: Create Order from Cart (MAIN BUG FIX)
 export const createOrderFromCart = async (req, res) => {
   try {
-    const cart = await Cart.findOne({ user: req.user._id }).populate(
-      "items.food",
-    );
+    let cart = await Cart.findOne({ user: req.user._id })
+      .populate("items.food");
 
+    // ❌ No cart
     if (!cart || cart.items.length === 0) {
       return res.status(400).json({ message: "Cart is empty" });
     }
 
+    // 🔥 STEP 1: Remove deleted/null foods
+    const validItems = cart.items.filter(item => item.food);
+
+    // Save cleaned cart
+    cart.items = validItems;
+    await cart.save();
+
+    // ❌ If all items were invalid
+    if (validItems.length === 0) {
+      return res.status(400).json({
+        message: "Cart has invalid/deleted items",
+      });
+    }
+
+    // 🔥 STEP 2: Calculate total safely
     let totalPrice = 0;
 
-    // Prepare foods array for order
-    const orderFoods = cart.items.map((item) => {
-      totalPrice += item.food.price * item.quantity;
+    const orderFoods = validItems.map((item) => {
+      totalPrice += (item.food?.price || 0) * item.quantity;
+
       return {
         food: item.food._id,
         quantity: item.quantity,
       };
     });
 
-    // Create Order
+    // 🔥 STEP 3: Create Order
     const order = await Order.create({
       user: req.user._id,
       foods: orderFoods,
       totalPrice,
     });
 
-    // Clear cart after order
+    // 🔥 STEP 4: Clear cart
     await Cart.findOneAndDelete({ user: req.user._id });
 
     res.status(201).json({
-      message: "Order Placed from cart",
+      message: "Order placed successfully 🎉",
       order,
     });
+
   } catch (error) {
+    console.error("Create Order Error:", error); // 🔥 debug log
+
     res.status(500).json({
       message: "Error creating order from cart",
       error: error.message,

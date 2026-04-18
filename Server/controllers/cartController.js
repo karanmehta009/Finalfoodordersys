@@ -87,3 +87,36 @@ export const clearCart = async (req, res) => {
     });
   }
 };
+
+// Fix Item Update 
+// UPDATE Cart Item Quantity
+export const updateCartItem = async (req, res) => {
+  try {
+    const { foodId, quantity } = req.body;
+
+    if (!foodId) {
+      return res.status(400).json({ message: "foodId is required" });
+    }
+
+    const cart = await Cart.findOne({ user: req.user._id });
+
+    if (!cart) {
+      return res.status(404).json({ message: "Cart not found" });
+    }
+
+    const item = cart.items.find(
+      (i) => i.food.toString() === foodId.toString()
+    );
+
+    if (!item) {
+      return res.status(404).json({ message: "Item not found in cart" });
+    }
+
+    item.quantity = quantity;
+    await cart.save();
+
+    res.json({ message: "Cart updated", cart });
+  } catch (error) {
+    res.status(500).json({ message: "Error updating cart", error: error.message });
+  }
+};

@@ -1,24 +1,29 @@
 import axios from "axios";
 
-const API = axios.create ({
-    baseURL: "http://localhost:5000/api",
+const API = axios.create({
+  baseURL: "http://localhost:5000/api",
 });
 
-//attach Token
+// Attach token
 API.interceptors.request.use((req) => {
-    const token = localStorage.getItem("token");
-    if(token) {
-        req.headers.Authorization = `Bearer ${token}`;
-    }
-    return req;
+  const token = localStorage.getItem("token");
+  if (token) {
+    req.headers.Authorization = `Bearer ${token}`;
+  }
+  return req;
 });
-//disbale cache bcz react not rerender properly with cached response
 
+// Disable cache
+const noCacheHeaders = { headers: { "Cache-Control": "no-cache" } };
 
-export const getFoods = () => 
-    API.get("/food/", {
-        headers: {
-            "Cache-Control": "no-cache",
-        },
-    });
-//get all foods
+// Get all foods
+export const getFoods = () => API.get("/food/", noCacheHeaders);
+
+// Add a new food
+export const addFood = (foodData) => API.post("/food/add", foodData);
+
+// Update a food
+export const updateFood = (id, foodData) => API.put(`/food/${id}`, foodData);
+
+// Delete a food
+export const deleteFood = (id) => API.delete(`/food/${id}`);

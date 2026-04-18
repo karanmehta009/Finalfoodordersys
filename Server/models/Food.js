@@ -1,21 +1,28 @@
 import mongoose from "mongoose";
- 
-//food model and add category reference
-const foodSchema = new mongoose.Schema ({
-    name:{
-        type : String,
-        required:true,
 
+// food model with image support
+const foodSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
     },
-    price:{
-        type:Number,
-        required: true,
+    price: {
+      type: Number,
+      required: true,
     },
     category: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Category",
-        required: true,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Category",
+      required: true,
     },
-}, {timestamps: true});
+
+    image: {
+      type: String,
+      required: true, // you can make it false if optional
+    },
+  },
+  { timestamps: true }
+);
 
 export default mongoose.model("Food", foodSchema);
