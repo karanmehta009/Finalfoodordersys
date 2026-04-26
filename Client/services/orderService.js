@@ -4,8 +4,7 @@ const API = axios.create({
   baseURL: "http://localhost:5000/api",
 });
 
-//attach token
-
+// Attach token
 API.interceptors.request.use((req) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -14,14 +13,14 @@ API.interceptors.request.use((req) => {
   return req;
 });
 
-//create order from cart 
-
-export const placeOrder = () => API.post ("order/create-from-cart");
-
+// Orders
+export const placeOrder = () => API.post("/order/create-from-cart");
 export const getMyOrders = () => API.get("/order/my-orders");
 
-// admin service
+// Admin
+export const getAllOrders = () => API.get("/order/all");
+export const updateOrderStatus = (id, status) =>
+  API.put(`/order/status/${id}`, { status });
 
-export const getAllOrders = () => API.get ("/order/all");
-
-export const updateOrderStatus = (id, status) => API.put (`/order/status/${id}`, { status });
+// Cancel order
+export const cancelOrder = (id) => API.put(`/order/cancel/${id}`);

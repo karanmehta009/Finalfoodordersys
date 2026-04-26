@@ -16,6 +16,7 @@ router.post("/add", protect, isAdmin, addCategory);
 // Delete category (admin only)
 router.delete("/:id", protect, isAdmin, deleteCategory);
 
+
 // Get all categories (public)
 router.get("/", getCategories);
 

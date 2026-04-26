@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getMyOrders } from "../services/orderService";
 import { useNavigate } from "react-router-dom";
+
 import "./OrderHistoryPage.css";
 
 /* ── Icons ── */
@@ -40,7 +41,7 @@ const STATUS = {
   cancelled: { label: "Cancelled", cls: "ohp-badge--cancelled", dot: "#ef4444", timeline: 0 },
 };
 
-const TIMELINE_STEPS = ["Order Placed", "Preparing", "Delivered"];
+const TIMELINE_STEPS = ["Order Placed", "Preparing", "Delivered","cancelled"];
 
 /* ── Helpers ── */
 const formatDate = (d) => {
@@ -187,7 +188,7 @@ function OrderCard({ order, index }) {
           <p className="ohp-card__total">₹{order.totalPrice}</p>
         </div>
         <button className="ohp-reorder-btn">
-          <ReorderIcon /> Reorder
+          <ReorderIcon /> Cancel Order
         </button>
       </div>
     </div>

@@ -146,3 +146,36 @@ export const createOrderFromCart = async (req, res) => {
     });
   }
 };
+export const cancelOrder = async (req, res) => {
+  try {
+    const orderId = req.params.id;
+
+    const order = await Order.findById(orderId);
+
+    if (!order)
+      return res.status(404).json({ message: "Order not found" });
+
+    // Check if this user owns the order
+    if (order.user.toString() !== req.user._id.toString())
+      return res.status(403).json({ message: "You are not allowed to cancel this order" });
+
+    // Restrict cancellation
+    if (["delivered", "cancelled"].includes(order.status)) {
+      return res.status(400).json({
+        message: "Order cannot be cancelled now",
+      });
+    }
+
+    // Update status
+    order.status = "cancelled";
+    await order.save();
+
+    res.json({
+      message: "Order cancelled successfully",
+      order,
+    });
+
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};

@@ -28,7 +28,7 @@ const userSchema = new mongoose.Schema(
      },
      role:{
         type:String,
-        default:"user", //admin or user
+        default:"user", 
      },
     },
      {

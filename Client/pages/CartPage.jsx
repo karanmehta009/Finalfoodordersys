@@ -153,17 +153,18 @@ function CartPage() {
   const discount    = couponApplied ? Math.round(totalAmount * 0.1) : 0;
   const finalAmount = totalAmount - discount;
 
-  const handleRemove = async (item) => {
-    setRemovingId(item._id);
-    try {
-      await removeFromCart(item.food._id);
-      await fetchCart();
-    } catch (e) {
-      console.log(e);
-    } finally {
-      setRemovingId(null);
-    }
-  };
+ const handleRemove = async (item) => {
+  setRemovingId(item._id);
+
+  try {
+    await removeFromCart({ foodId: item.food._id });  // ✅ FIXED
+    await fetchCart();
+  } catch (e) {
+    console.log(e);
+  } finally {
+    setRemovingId(null);
+  }
+};
 
   const handleIncrease = async (item) => {
     try {

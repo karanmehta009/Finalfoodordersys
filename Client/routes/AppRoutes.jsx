@@ -5,6 +5,7 @@ import HomePage from "../pages/HomePage";
 import CartPage from "../pages/CartPage";
 import OrderHistoryPage from "../pages/OrderHistoryPage";
 import ProfilePage from "../pages/ProfilePage";
+import UserRoute from "./UserRoute";
 
 import AdminRoute from "./AdminRoute";
 
@@ -15,6 +16,7 @@ import Dashboard from "../admin/Dashboard";
 import ManageUsers from "../admin/ManageUsers";
 import ManageCategories from "../admin/ManageCategories";
 import AdminLogin from "../admin/AdminLogin";
+
 import MenuPage from "../pages/MenuPage";
 import FoodDetailPage from "../pages/FoodDetailPage";
 import CheckoutPage from "../pages/CheckoutPage";
@@ -22,18 +24,77 @@ import CheckoutPage from "../pages/CheckoutPage";
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* USER ROUTES */}
-      <Route path="/" element={<Navigate to="/home" />} />
+      {/* REDIRECT ROOT */}
+      <Route path="/" element={<Navigate to="/home" replace />} />
+
+      {/* PUBLIC ROUTES */}
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/home" element={<HomePage />} />
-      <Route path="/cart" element={<CartPage />} />
-      <Route path="/orders" element={<OrderHistoryPage />} />
-      <Route path="/profile" element={<ProfilePage />} />
-      <Route path="/menu" element={<MenuPage />} />
-      <Route path="/food/:id" element={<FoodDetailPage />} />
-      <Route path="/checkout" element={<CheckoutPage />} />
+
+      {/* PROTECTED USER ROUTES */}
       
+      <Route
+        path="/home"
+        element={
+          <UserRoute>
+            <HomePage />
+          </UserRoute>
+        }
+      />
+
+      <Route
+        path="/cart"
+        element={
+          <UserRoute>
+            <CartPage />
+          </UserRoute>
+        }
+      />
+
+      <Route
+        path="/orders"
+        element={
+          <UserRoute>
+            <OrderHistoryPage />
+          </UserRoute>
+        }
+      />
+
+      <Route
+        path="/profile"
+        element={
+          <UserRoute>
+            <ProfilePage />
+          </UserRoute>
+        }
+      />
+
+      <Route
+        path="/menu"
+        element={
+          <UserRoute>
+            <MenuPage />
+          </UserRoute>
+        }
+      />
+
+      <Route
+        path="/food/:id"
+        element={
+          <UserRoute>
+            <FoodDetailPage />
+          </UserRoute>
+        }
+      />
+
+      <Route
+        path="/checkout"
+        element={
+          <UserRoute>
+            <CheckoutPage />
+          </UserRoute>
+        }
+      />
 
       {/* ADMIN ROUTES */}
       <Route
@@ -80,6 +141,7 @@ const AppRoutes = () => {
           </AdminRoute>
         }
       />
+
       <Route path="/admin/login" element={<AdminLogin />} />
     </Routes>
   );

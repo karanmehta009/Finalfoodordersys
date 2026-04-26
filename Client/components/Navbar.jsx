@@ -17,7 +17,7 @@ const InfoIcon    = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="
 const ContactIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a4 4 0 01-4 4H7l-4 4V5a4 4 0 014-4h10a4 4 0 014 4z"/></svg>;
 
 /* Replace with real cart count from state/context */
-const CART_COUNT = 3;
+const CART_COUNT = 0;
 
 function Navbar() {
   const navigate  = useNavigate();

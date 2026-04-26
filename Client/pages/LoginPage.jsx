@@ -135,7 +135,7 @@ function LoginPage() {
               <span className="lp-input-icon"><MailIcon /></span>
               <input
                 type="email"
-                placeholder="you@example.com"
+                placeholder="youmail@example.com"
                 value={form.email}
                 onChange={(e) => { setForm({ ...form, email: e.target.value }); setEmailError(""); }}
                 className="lp-input"

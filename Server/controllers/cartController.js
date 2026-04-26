@@ -1,33 +1,37 @@
 import Cart from "../models/cart.js";
 
-//Add item to cart
-
+// ----------------------------
+// ADD TO CART
+// ----------------------------
 export const addToCart = async (req, res) => {
   try {
     const { foodId, quantity } = req.body;
+
     let cart = await Cart.findOne({ user: req.user._id });
 
-    //if cart not exists then create
+    // If no cart, create new
     if (!cart) {
       cart = await Cart.create({
         user: req.user._id,
         items: [{ food: foodId, quantity }],
       });
     } else {
-      //check if item already exists
+      // Check if item exists
       const itemIndex = cart.items.findIndex(
-        (item) => item.food.toString() === foodId,
+        (item) => item.food.toString() === foodId
       );
 
       if (itemIndex > -1) {
-        //update quantity
+        // Update quantity
         cart.items[itemIndex].quantity += quantity;
       } else {
-        //add new Items
+        // Add new item
         cart.items.push({ food: foodId, quantity });
       }
+
       await cart.save();
     }
+
     res.json({
       message: "Item added to cart",
       cart,
@@ -40,13 +44,15 @@ export const addToCart = async (req, res) => {
   }
 };
 
-//Get cart
-
+// ----------------------------
+// GET CART
+// ----------------------------
 export const getCart = async (req, res) => {
   try {
     const cart = await Cart.findOne({ user: req.user._id }).populate(
-      "items.food",
+      "items.food"
     );
+
     res.json({ cart });
   } catch (error) {
     res.status(500).json({
@@ -56,17 +62,45 @@ export const getCart = async (req, res) => {
   }
 };
 
-// Remove Item form cart
-
+// ----------------------------
+// REMOVE FROM CART (FULLY FIXED)
+// ----------------------------
 export const removeFromCart = async (req, res) => {
   try {
     const { foodId } = req.body;
+
+    console.log("REQ BODY:", req.body);
+
+    // Validate foodId
+    if (!foodId) {
+      return res.status(400).json({ message: "foodId is required" });
+    }
+
     const cart = await Cart.findOne({ user: req.user._id });
 
-    cart.items = cart.items.filter((item) => item.food.toString() !== foodId);
+    if (!cart) {
+      return res.status(404).json({ message: "Cart not found" });
+    }
+
+    const initialLength = cart.items.length;
+
+    // Remove item
+    cart.items = cart.items.filter(
+      (item) => item.food.toString() !== foodId.toString()
+    );
+
+    if (cart.items.length === initialLength) {
+      return res.status(404).json({ message: "Item not found in cart" });
+    }
+
     await cart.save();
-    res.json({ message: "item removed", cart });
+
+    res.json({
+      message: "Item removed successfully",
+      cart,
+    });
   } catch (error) {
+    console.error("REMOVE ERROR:", error);
     res.status(500).json({
       message: "Error removing item",
       error: error.message,
@@ -74,22 +108,25 @@ export const removeFromCart = async (req, res) => {
   }
 };
 
-//clear cart
-
+// ----------------------------
+// CLEAR CART
+// ----------------------------
 export const clearCart = async (req, res) => {
   try {
     await Cart.findOneAndDelete({ user: req.user._id });
-    res.json({ message: "cart cleared " });
+
+    res.json({ message: "Cart cleared" });
   } catch (error) {
     res.status(500).json({
-      message: "Error clearing cart ",
+      message: "Error clearing cart",
       error: error.message,
     });
   }
 };
 
-// Fix Item Update 
-// UPDATE Cart Item Quantity
+// ----------------------------
+// UPDATE CART ITEM QUANTITY
+// ----------------------------
 export const updateCartItem = async (req, res) => {
   try {
     const { foodId, quantity } = req.body;
@@ -113,10 +150,14 @@ export const updateCartItem = async (req, res) => {
     }
 
     item.quantity = quantity;
+
     await cart.save();
 
     res.json({ message: "Cart updated", cart });
   } catch (error) {
-    res.status(500).json({ message: "Error updating cart", error: error.message });
+    res.status(500).json({
+      message: "Error updating cart",
+      error: error.message,
+    });
   }
 };

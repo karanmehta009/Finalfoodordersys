@@ -202,7 +202,7 @@ function RegisterPage() {
             <label className="rp-label">Full Name</label>
             <div className={`rp-input-wrap ${errors.name ? "rp-input-wrap--error" : ""}`}>
               <span className="rp-input-icon"><UserIcon /></span>
-              <input className="rp-input" placeholder="John Doe" value={form.name} onChange={handleChange("name")} autoComplete="name" />
+              <input className="rp-input" placeholder="Your Name" value={form.name} onChange={handleChange("name")} autoComplete="name" />
             </div>
             {errors.name && <span className="rp-error-msg">{errors.name}</span>}
           </div>
@@ -212,7 +212,7 @@ function RegisterPage() {
             <label className="rp-label">Email Address</label>
             <div className={`rp-input-wrap ${errors.email ? "rp-input-wrap--error" : ""}`}>
               <span className="rp-input-icon"><MailIcon /></span>
-              <input className="rp-input" type="email" placeholder="you@example.com" value={form.email} onChange={handleChange("email")} autoComplete="email" />
+              <input className="rp-input" type="email" placeholder="youmail@example.com" value={form.email} onChange={handleChange("email")} autoComplete="email" />
             </div>
             {errors.email && <span className="rp-error-msg">{errors.email}</span>}
           </div>
